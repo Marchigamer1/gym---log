@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gym log</title>
-<meta name="theme-color" content="#17181a">
+<meta name="theme-color" content="#1a0833">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -15,16 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f1efea,#111213);--card:light-dark(#fff,#1b1c1e);--ink:light-dark(#151617,#eeece7);--mute:light-dark(#6b6c6e,#9a9b9d);--line:light-dark(#dedbd4,#2c2d30);--iron:#17181a;--red:#e0301e;--blue:light-dark(#1f5fbf,#5b93e8);--soft:light-dark(#f7f5f1,#232427)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#120a22;--card:#1d1033;--ink:#fbf1ff;--mute:#b9a3d6;--line:#3a2560;--iron:#0b0617;--red:#ff2e88;--blue:#2de2e6;--soft:#2a1747;--sun:linear-gradient(160deg,#ffb347 0%,#ff5e62 30%,#ff2e88 55%,#8a2be2 100%);--glow:linear-gradient(90deg,#ff2e88,#ff8c42)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,#4a1670 0%,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--soft);font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
-.pri{background:var(--red);color:#fff}.ghost{background:none;border:1.5px solid var(--line)}
+.pri{background:var(--glow);color:#fff;box-shadow:0 4px 18px rgba(255,46,136,.35)}.ghost{background:none;border:1.5px solid var(--line)}
 .mute{color:var(--mute)}.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -32,22 +31,22 @@ input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid v
 <body>
 
 <style>
-header{background:var(--iron);color:#f1efea;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header{background:linear-gradient(90deg,#1a0833 0%,#4a1670 40%,#a3237f 75%,#ff5e62 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
 header .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header h1{font-size:34px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
-.plate{width:30px;height:30px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 7px var(--red),inset 0 0 0 10px #f1efea}
-#sync{margin-left:auto;font-size:13px;color:#b9b8b4;display:flex;align-items:center;gap:6px}
+.plate{width:34px;height:34px;display:grid;place-items:center}.plate svg{width:34px;height:34px}
+#sync{margin-left:auto;font-size:13px;color:#ffe3f1;display:flex;align-items:center;gap:6px}
 #sync i{width:8px;height:8px;border-radius:50%;background:#8a8a8a}
 #sync.ok i{background:#3fbf6a}#sync.saving i{background:#e8b33c}#sync.err i{background:var(--red)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--iron);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav a{color:#a9a8a4;text-decoration:none;text-align:center;padding:10px 4px 12px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+nav a{color:#b9a3d6;text-decoration:none;text-align:center;padding:10px 4px 12px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
 nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav a[aria-current=page]{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
 @media(min-width:900px){
  body{padding-bottom:40px}
  nav{position:static;display:flex;background:none;padding:0;gap:4px;order:2}
  nav a{flex-direction:row;min-height:44px;padding:0 14px;border-radius:10px;font-size:16px}
- nav a[aria-current=page]{box-shadow:none;background:#2a2b2e}
+ nav a[aria-current=page]{box-shadow:none;background:rgba(11,6,23,.45)}
  #sync{order:3;margin-left:0}
  header .in{flex-wrap:nowrap}header h1{margin-right:auto}
 }
@@ -57,7 +56,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 </style>
 <header><div class="in">
- <h1><span class="plate" aria-hidden="true"></span>Gym log</h1>
+ <h1><span class="plate" aria-hidden="true"><svg viewBox="0 0 48 48" fill="#fff"><rect x="2" y="21.5" width="2.5" height="5" rx="1"/><rect x="4" y="13" width="5" height="22" rx="2"/><rect x="10" y="15.5" width="4.5" height="17" rx="1.8"/><rect x="14.5" y="22.2" width="19" height="3.6" rx="1.8"/><rect x="33.5" y="15.5" width="4.5" height="17" rx="1.8"/><rect x="39" y="13" width="5" height="22" rx="2"/><rect x="43.5" y="21.5" width="2.5" height="5" rx="1"/></svg></span>Gym log</h1>
  <nav id="nav" aria-label="Sections">
   <a href="#train"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Train</a>
   <a href="#history"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
@@ -91,11 +90,11 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <style>
 .tgrid{display:grid;gap:20px}
 .tgrid{max-width:760px;margin:0 auto}
-.hero{background:var(--red);color:#fff;border-radius:20px;padding:28px 22px;position:relative;overflow:hidden}
+.hero{background:var(--sun);color:#fff;border-radius:20px;padding:28px 22px;position:relative;overflow:hidden}
 .hero h2{font-size:clamp(40px,8vw,56px);font-weight:800;max-width:11ch}
 .hero p{margin:10px 0 20px;max-width:40ch;opacity:.92}
 .hero .bar{position:absolute;right:-30px;top:50%;transform:translateY(-50%);width:230px;height:120px;opacity:.22;pointer-events:none}
-.hero button.go{background:#fff;color:var(--red);font-size:18px;padding:0 26px;min-height:52px}
+.hero button.go{background:#fff;color:#c2185b;font-size:18px;padding:0 26px;min-height:52px}
 .hero .rep{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .hero .rep button{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
 .whead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
@@ -109,10 +108,10 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .sets td:first-child{width:34px;font-weight:600;color:var(--mute);text-align:center}
 .sets .prev{font-size:14px;color:var(--mute);white-space:nowrap}
 .sets input{text-align:center;padding:8px 4px}
-.sets tr.done input{background:light-dark(#e9f6ee,#16301f);border-color:transparent}
+.sets tr.done input{background:#173a48;border-color:transparent}
 .chk{width:44px;padding:0;display:grid;place-items:center;background:var(--soft)}
 .chk svg{width:22px;height:22px;stroke:currentColor;stroke-width:3;fill:none}
-tr.done .chk{background:#2f9e57;color:#fff}
+tr.done .chk{background:var(--blue);color:#0b0617}
 .x{width:40px;padding:0;background:none;color:var(--mute);font-size:22px}
 .addex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:6px 0 14px}
 .wfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -125,13 +124,13 @@ aside h3{font-size:22px;margin-bottom:10px}
 .recent{list-style:none;margin:0;padding:0}
 .recent li{padding:10px 0;border-top:1px solid var(--line)}
 .recent li:first-child{border-top:0}
-.banner{background:light-dark(#fff4d6,#3a2f12);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner{background:#3a1d4f;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hero .eq{display:inline-flex;background:rgba(0,0,0,.22);border-radius:12px;padding:4px;margin:4px 0 14px;position:relative}
-.hero .eq button{background:none;color:#fff;font-size:16px}.hero .eq button[aria-pressed=true]{background:#fff;color:var(--red)}
+.hero .eq button{background:none;color:#fff;font-size:16px}.hero .eq button[aria-pressed=true]{background:#fff;color:#c2185b}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;position:relative}
 .days button{background:rgba(255,255,255,.14);color:#fff;padding:6px 2px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:15px;line-height:1.2}
 .days button small{font-size:12px;font-weight:500;opacity:.85}
-.days button[aria-pressed=true]{background:#fff;color:var(--red)}
+.days button[aria-pressed=true]{background:#fff;color:#c2185b}
 .days button.rest{opacity:.7}
 .plan{background:var(--card);color:var(--ink);border-radius:14px;padding:16px;margin-top:14px;position:relative}
 .plan h3{font-size:28px;font-weight:800}
@@ -141,7 +140,7 @@ aside h3{font-size:22px;margin-bottom:10px}
 .plan li::before{content:counter(p);font-weight:700;color:var(--red);font-family:"Barlow Condensed";font-size:20px;grid-row:span 2}
 .plan li b{font-weight:600}.plan li .sr{font-family:"Barlow Condensed";font-weight:700;font-size:20px;text-align:right}
 .plan li .h{grid-column:2/4;font-size:14px;color:var(--mute)}
-.plan .go{width:100%;background:var(--red);color:#fff}
+.plan .go{width:100%;background:var(--glow);color:#fff}
 .plan .alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .plan .alt button{flex:1 1 140px;background:var(--soft);font-size:15px}
 .tgt{font-size:14px;margin:2px 0 0}.tgt b{color:var(--red)}
@@ -179,7 +178,7 @@ aside h3{font-size:22px;margin-bottom:10px}
 .mini[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .mini b{display:block;font-weight:600}
 .mini .v{font-family:"Barlow Condensed";font-size:30px;font-weight:800;line-height:1.1}
-.mini .ch{font-size:14px;color:var(--mute)}.mini .ch.up{color:#2f9e57}
+.mini .ch{font-size:14px;color:var(--mute)}.mini .ch.up{color:#2de2e6}
 .mini svg{width:100%;height:44px;display:block;margin-top:6px}
 @media(min-width:900px){.pgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .wk{display:grid;grid-template-columns:70px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
@@ -195,7 +194,7 @@ aside h3{font-size:22px;margin-bottom:10px}
 <style>
 .sgrid{display:grid;gap:16px;max-width:760px}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:4px}
-.seg button{background:none}.seg button[aria-pressed=true]{background:var(--iron);color:#fff}
+.seg button{background:none}.seg button[aria-pressed=true]{background:var(--glow);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{background:var(--soft);border-radius:999px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:4px}
 .chip button{min-height:32px;width:32px;padding:0;background:none}
@@ -534,7 +533,7 @@ function renderProgress(){
   const lo=Math.min(...pts.map(q=>q.v)),hi=Math.max(...pts.map(q=>q.v)),pl=pts.map((q,i)=>(i?'L':'M')+(pts.length===1?100:i*200/(pts.length-1)).toFixed(1)+' '+(40-(hi===lo?0.5:(q.v-lo)/(hi-lo))*36).toFixed(1)).join(' ');
   return `<button class="mini" data-act="chart" data-n="${esc(n)}" aria-pressed="${n===chartEx}"><b>${esc(n)}</b><span class="v">${Math.round(l)}</span> <span class="mute" style="font-size:14px">${weighted?S.unit+' est. 1RM':'reps best set'}</span>
    <div class="ch ${ch>0?'up':''}">${pts.length<2?'1 session':(ch>0?'+':'')+Math.round(ch)+(weighted?' '+S.unit:' reps')+' over '+pts.length+' sessions'}</div>
-   <svg viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path d="${pl}${pts.length===1?' L101 '+(40-18):''}" fill="none" stroke="#e0301e" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></button>`}).join('')}</div>`:''}`;
+   <svg viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path d="${pl}${pts.length===1?' L101 '+(40-18):''}" fill="none" stroke="#ff2e88" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></button>`}).join('')}</div>`:''}`;
  drawChart();
 }
 function series(name=chartEx){
@@ -552,7 +551,7 @@ function drawChart(){
  const line=vs.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
  const grid=[lo,(lo+hi)/2,hi].map(v=>`<line x1="${p.l}" x2="${W0-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${Math.round(v)}</text>`).join('');
  const lab=(i,a)=>`<text x="${x(i)}" y="${H-8}" text-anchor="${a}" font-size="12" fill="currentColor" opacity=".6">${new Date(pts[i].t).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`;
- svg.innerHTML=grid+`<path d="${line}" fill="none" stroke="#e0301e" stroke-width="3" stroke-linejoin="round"/>`+vs.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===vs.length-1?5:3.5}" fill="#e0301e"><title>${Math.round(v)}${weighted?' '+S.unit:' reps'}</title></circle>`).join('')+lab(0,pts.length===1?'middle':'start')+(pts.length>1?lab(pts.length-1,'end'):'');
+ svg.innerHTML=grid+`<path d="${line}" fill="none" stroke="#ff2e88" stroke-width="3" stroke-linejoin="round"/>`+vs.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===vs.length-1?5:3.5}" fill="#ff2e88"><title>${Math.round(v)}${weighted?' '+S.unit:' reps'}</title></circle>`).join('')+lab(0,pts.length===1?'middle':'start')+(pts.length>1?lab(pts.length-1,'end'):'');
  const best=pts.reduce((a,b)=>b.v>a.v?b:a),last=`<div class="tile"><b>${pts.length}</b><span>sessions</span></div><div class="tile"><b style="font-size:26px;line-height:1.45">${day(pts[pts.length-1].t)}</b><span>last trained</span></div>`;
  $('#prs').innerHTML=weighted
   ?`<div class="tile"><b>${Math.round(best.v)}</b><span>best est. 1RM (${setTxt(best.bs)})</span></div><div class="tile"><b>${dw(Math.max(...pts.map(q=>q.top)))}</b><span>heaviest weight, ${S.unit}</span></div>`+last
@@ -564,7 +563,7 @@ function renderSettings(){
  const edited=Object.keys(S.over||{});
  $('#settings').innerHTML=`<div class="sgrid"><h2 class="big" style="font-size:40px">Settings</h2>
  ${dev()==='log'?`<div class="card"><h3 class="big" style="font-size:24px;margin-bottom:6px">Reminders</h3><p class="mute" style="margin:0 0 12px;font-size:15px">A notification at 7:00 when the workout window opens (Monday to Friday), and at midnight if that day's workout wasn't finished.</p>${
-  pushState==='on'?'<div class="row"><span style="font-weight:600;color:#2f9e57">On for this phone</span><button class="ghost" data-act="testpush">Send a test</button><button class="ghost" data-act="pushoff">Turn off</button></div>'
+  pushState==='on'?'<div class="row"><span style="font-weight:600;color:#2de2e6">On for this phone</span><button class="ghost" data-act="testpush">Send a test</button><button class="ghost" data-act="pushoff">Turn off</button></div>'
   :pushState==='needs-home'?'<p style="margin:0">On iPhone, reminders only work from the home-screen app: tap Share, then <b>Add to Home Screen</b>, and open Gym log from there.</p>'
   :pushState==='blocked'?'<p style="margin:0">Notifications are blocked for Gym log. Allow them in your phone’s settings, then come back here.</p>'
   :pushState==='unsupported'?'<p style="margin:0">This browser can’t receive notifications.</p>'
