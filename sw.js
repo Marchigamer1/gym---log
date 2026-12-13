@@ -1,8 +1,8 @@
 // Gym log service worker: works offline and shows reminder notifications.
-const CACHE = 'gymlog-v1';
+const CACHE = 'gymlog-v2';
 const SHELL = [
   './', 'index.html', 'config.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/badge-64.png',
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-64.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/591.supabase.js'
 ];
@@ -47,8 +47,8 @@ self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification(d.title || 'Gym log', {
     body: d.body || '',
     tag: d.tag || 'gymlog',
-    icon: 'icons/icon-192.png',
-    badge: 'icons/badge-64.png',
+    icon: 'icon-192.png',
+    badge: 'badge-64.png',
     data: { url: d.url || './' }
   }));
 });
