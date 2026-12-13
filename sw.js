@@ -1,5 +1,5 @@
 // Gym log service worker: works offline and shows reminder notifications.
-const CACHE = 'gymlog-v5';
+const CACHE = 'gymlog-v7';
 const SHELL = [
   './', 'index.html', 'config.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-64.png',
@@ -10,7 +10,7 @@ const SHELL = [
 self.addEventListener('install', e => {
   // App files must cache; the library files are cached if reachable (and again on first use).
   e.waitUntil(caches.open(CACHE).then(c => Promise.all([
-    c.addAll(SHELL.filter(u => !u.startsWith('http'))),
+    c.addAll(SHELL.filter(u => !u.startsWith('http')).map(u => new Request(u, { cache: 'reload' }))),
     ...SHELL.filter(u => u.startsWith('http')).map(u => c.add(u).catch(() => {}))
   ])).then(() => self.skipWaiting()));
 });
@@ -33,7 +33,8 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(CACHE).then(async cache => {
     const key = req.mode === 'navigate' ? 'index.html' : req;
     const cached = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
-    const fresh = fetch(req).then(res => {
+    // no-cache: always ask GitHub whether the file changed, so updates show up on the next open
+    const fresh = fetch(req, { cache: url.origin === self.location.origin ? 'no-cache' : 'default' }).then(res => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(key, res.clone());
       return res;
     }).catch(() => cached);

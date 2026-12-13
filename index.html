@@ -392,7 +392,20 @@ async function testPush(){
   toast(r.ok?'Test sent to '+(j.sent||0)+' device'+(j.sent===1?'':'s'):'Test failed: '+(j.error||r.status));
  }catch(e){toast('Test failed: '+(e.message||e))}
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>checkPush().then(()=>render())).catch(()=>{});
+/* Auto-update: check for a new version whenever the app is opened; reload into it when it's safe. */
+if('serviceWorker' in navigator){
+ const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+ const typing=()=>{const a=document.activeElement;return a&&a.matches&&a.matches('input,textarea')};
+ const reloadNow=()=>{if(reloading)return;reloading=true;flush();setTimeout(()=>location.reload(),300)};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!hadController)return;
+  if(!typing())reloadNow();else document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())reloadNow()},0));
+ });
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  checkPush().then(()=>render());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+ }).catch(()=>{});
+}
 
 /* ---------- toast ---------- */
 function toast(msg,undo){
