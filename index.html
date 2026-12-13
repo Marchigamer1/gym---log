@@ -17,6 +17,11 @@
 <style>
 :root{color-scheme:dark;--bg:#120a22;--card:#1d1033;--ink:#fbf1ff;--mute:#b9a3d6;--line:#3a2560;--iron:#0b0617;--red:#ff2e88;--blue:#2de2e6;--soft:#2a1747;--sun:linear-gradient(160deg,#ffb347 0%,#ff5e62 30%,#ff2e88 55%,#8a2be2 100%);--glow:linear-gradient(90deg,#ff2e88,#ff8c42)}
 *{box-sizing:border-box;min-width:0}
+/* app feel: no text selection or tap flash when tapping, except where you type */
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none}
 body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 body{margin:0;background:radial-gradient(900px 420px at 85% -80px,#4a1670 0%,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
