@@ -1,5 +1,5 @@
 // Gym log service worker: works offline and shows reminder notifications.
-const CACHE = 'gymlog-v8';
+const CACHE = 'gymlog-v9';
 const SHELL = [
   './', 'index.html', 'config.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-64.png',

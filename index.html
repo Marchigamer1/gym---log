@@ -17,6 +17,7 @@
 <style>
 :root{color-scheme:dark;--bg:#120a22;--card:#1d1033;--ink:#fbf1ff;--mute:#b9a3d6;--line:#3a2560;--iron:#0b0617;--red:#ff2e88;--blue:#2de2e6;--soft:#2a1747;--sun:linear-gradient(160deg,#ffb347 0%,#ff5e62 30%,#ff2e88 55%,#8a2be2 100%);--glow:linear-gradient(90deg,#ff2e88,#ff8c42)}
 *{box-sizing:border-box;min-width:0}
+body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 body{margin:0;background:radial-gradient(900px 420px at 85% -80px,#4a1670 0%,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -36,6 +37,11 @@ input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid v
 @keyframes slideIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes swap{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 section.enter{animation:fade .25s ease-out}
+@keyframes fromR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+section.enter.dir-r{animation:fromR .32s cubic-bezier(.2,.8,.2,1)}section.enter.dir-l{animation:fromL .32s cubic-bezier(.2,.8,.2,1)}
+.plan.swap.dir-l{animation:fromL .3s cubic-bezier(.2,.8,.2,1)}
+.back{width:44px;padding:0;font-size:22px;border-radius:50%}
 section.enter :is(.hero,.whead,.card,.tile,.mini,.month,h2.big,.banner,aside){animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 section.enter :is(.card,.tile,.mini):nth-child(2){animation-delay:.05s}
 section.enter :is(.card,.tile,.mini):nth-child(3){animation-delay:.1s}
@@ -69,10 +75,13 @@ header{background:linear-gradient(90deg,#1a0833 0%,#4a1670 40%,#a3237f 75%,#ff5e
 header .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header h1{font-size:34px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
 .plate{width:34px;height:34px;display:grid;place-items:center}.plate svg{width:34px;height:34px}
-#sync{margin-left:auto;font-size:13px;color:#ffe3f1;display:flex;align-items:center;gap:6px}
-#sync i{width:8px;height:8px;border-radius:50%;background:#8a8a8a}
-#sync.ok i{background:#3fbf6a}#sync.saving i{background:#e8b33c}#sync.err i{background:var(--red)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--iron);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#sync{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(11,6,23,.35);transition:background-color .2s ease,transform .3s ease}
+#sync svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#sync[aria-current=page]{background:rgba(255,255,255,.22)}#sync[aria-current=page] svg{transform:rotate(90deg)}
+#sync:active{transform:scale(.92)}
+#sync i{position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:#8a8a8a;box-shadow:0 0 0 2px #2b0d4f}
+#sync.ok i{background:#3fbf6a}#sync.saving i{background:#e8b33c}#sync.err i,#sync.offline i{background:#ff5e62}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--iron);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav a{color:#b9a3d6;text-decoration:none;text-align:center;padding:10px 4px 12px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
 nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav a[aria-current=page]{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
@@ -95,9 +104,8 @@ section[data-v]{display:none}section[data-v].on{display:block}
   <a href="#train"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Train</a>
   <a href="#history"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
   <a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Progress</a>
-  <a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</a>
  </nav>
- <div id="sync"><i></i><span>Connecting…</span></div>
+ <a id="sync" href="#settings" aria-label="Settings · Connecting" title="Connecting…"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><i></i></a>
 </div></header>
 
 <style>
@@ -348,7 +356,7 @@ async function flush(){
 addEventListener('online',flush);setInterval(flush,30000);
 function setSync(s){
  const el=$('#sync');el.className=s;
- el.lastElementChild.textContent={ok:'Synced',saving:'Saving…',err:'Not saved yet — retrying',offline:'Offline — will sync later',local:'Not set up'}[s]||s;
+ const t={ok:'Synced',saving:'Saving…',err:'Not saved yet — retrying',offline:'Offline — will sync later',local:'Not set up'}[s]||s;el.title=t;el.setAttribute('aria-label','Settings · '+t);
 }
 const readS=s=>({unit:s.unit||'kg',rest:+s.rest||90,custom:[...(s.custom||[])],eq:s.eq==='bw'?'bw':'gym',over:structuredClone(s.over||{})});
 function applyRemote(id,data){
@@ -374,7 +382,7 @@ async function startSession(user){
  }).subscribe(st=>{if(st==='SUBSCRIBED')pull()});
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER){pull()}});
-function showApp(on){$('#auth').classList.toggle('hide',on);$('main').classList.toggle('hide',!on);$('#nav').classList.toggle('hide',!on)}
+function showApp(on){$('#auth').classList.toggle('hide',on);$('main').classList.toggle('hide',!on);$('#nav').classList.toggle('hide',!on);$('#sync').classList.toggle('hide',!on)}
 async function connect(){
  if(!sb){showApp(false);$('#authMsg').textContent=window.supabase?'Add your Supabase URL and key to config.js first (see README).':'Can’t reach the sign-in service. Check your connection and reopen the app.';setSync('local');return}
  const {data:{session}}=await sb.auth.getSession();
@@ -612,7 +620,7 @@ const ro=new ResizeObserver(()=>{const c=$('#chart');if(c&&c.clientWidth!==c._w)
 
 function renderSettings(){
  const edited=Object.keys(S.over||{});
- $('#settings').innerHTML=`<div class="sgrid"><h2 class="big" style="font-size:40px">Settings</h2>
+ $('#settings').innerHTML=`<div class="sgrid"><div class="row"><button class="ghost back" data-act="back" aria-label="Back">←</button><h2 class="big" style="font-size:40px">Settings</h2></div>
  ${dev()==='log'?`<div class="card"><h3 class="big" style="font-size:24px;margin-bottom:6px">Reminders</h3><p class="mute" style="margin:0 0 12px;font-size:15px">A notification at 7:00 when the workout window opens (Monday to Friday), and at midnight if that day's workout wasn't finished.</p>${
   pushState==='on'?'<div class="row"><span style="font-weight:600;color:#2de2e6">On for this phone</span><button class="ghost" data-act="testpush">Send a test</button><button class="ghost" data-act="pushoff">Turn off</button></div>'
   :pushState==='needs-home'?'<p style="margin:0">On iPhone, reminders only work from the home-screen app: tap Share, then <b>Add to Home Screen</b>, and open Gym log from there.</p>'
@@ -629,7 +637,7 @@ function renderSettings(){
  </div>`;
 }
 
-let lastView='',animNext=false,swapPlan=false,chartAnim=false;
+let lastView='',prevView='',swapDir='',animNext=false,swapPlan=false,chartAnim=false;
 function render(){
  const ae=document.activeElement;
  if(ae&&ae.closest&&ae.closest('#train')&&ae.matches('input,textarea')&&view()==='train'){needRender=true;return}
@@ -637,15 +645,17 @@ function render(){
  $('#exlist').innerHTML=allEx().map(n=>`<option value="${esc(n)}">`).join('');
  const v=view();
  for(const s of document.querySelectorAll('section[data-v]'))s.classList.toggle('on',s.dataset.v===v);
- const ok=VIEWS[dev()];for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('hide',!ok.includes(a.getAttribute('href').slice(1)));$('#nav').style.gridTemplateColumns='repeat('+ok.length+',1fr)';
+ const tabs=mainTabs();for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('hide',!tabs.includes(a.getAttribute('href').slice(1)));$('#nav').style.gridTemplateColumns='repeat('+tabs.length+',1fr)';const nonav=tabs.length<2||!USER;$('#nav').classList.toggle('hide',nonav);document.body.classList.toggle('nonav',nonav);if(v!=='settings')lastMain=v;
+ for(const a of [$('#sync')]){if(v==='settings')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  const enter=v!==lastView||animNext;lastView=v;animNext=false;
  if(enter&&v==='progress')chartAnim=true;
  ({train:renderTrain,history:renderHistory,progress:renderProgress,settings:renderSettings})[v]();
  chartAnim=false;
  const sec=$('section[data-v="'+v+'"]');
- if(enter){sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('enter'),1400)}
- if(swapPlan){swapPlan=false;const pl=sec.querySelector('.plan');if(pl)pl.classList.add('swap')}
+ const order=[...mainTabs(),'settings'],dir=prevView&&prevView!==v?(order.indexOf(v)>order.indexOf(prevView)?'dir-r':'dir-l'):'';prevView=v;
+ if(enter){sec.classList.remove('enter','dir-r','dir-l');if(dir)sec.classList.add(dir);void sec.offsetWidth;sec.classList.add('enter');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('enter'),1400)}
+ if(swapPlan){swapPlan=false;const pl=sec.querySelector('.plan');if(pl){pl.classList.add('swap');if(swapDir)pl.classList.add(swapDir)}swapDir=''}
  const c=$('#chart');if(c)ro.observe(c);
 }
 const wide=matchMedia('(min-width:900px) and (pointer:fine)');
@@ -653,9 +663,29 @@ const devPref=()=>{try{return localStorage.getItem('gymlog-device')||'auto'}catc
 const dev=()=>{const p=devPref();return p==='log'||p==='dash'?p:(wide.matches?'dash':'log')};
 wide.addEventListener('change',()=>render());
 const VIEWS={log:['train','settings'],dash:['progress','history','settings']};
+const mainTabs=()=>[...document.querySelectorAll('#nav a')].map(a=>a.getAttribute('href').slice(1)).filter(t=>t!=='settings'&&VIEWS[dev()].includes(t));let lastMain='';
 const view=()=>{const h=location.hash.slice(1),ok=VIEWS[dev()];return ok.includes(h)?h:ok[0]};
 addEventListener('hashchange',()=>{scrollTo(0,0);needRender=false;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#train')&&document.activeElement.matches('input,textarea')))render()},0));
+
+/* ---------- swipe ---------- */
+{
+ let sx=0,sy=0,st=0,tgt=null;
+ const skip=el=>el.closest('input,textarea,select,.scroll,#chart,.sets');
+ document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();tgt=e.target},{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!tgt||!USER)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,el=tgt;tgt=null;
+  if(Date.now()-st>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||skip(el))return;
+  const v=view(),next=dx<0;
+  if(v==='settings'){if(!next)location.hash=lastMain||mainTabs()[0];return}
+  if(v==='train'&&!active()&&el.closest('.hero')){ /* swipe the day picker */
+   const keys=DAYS.map(d=>d[0]),cur=keys.indexOf(pick||today()),n=(cur+(next?1:-1)+7)%7;
+   pick=keys[n];swapPlan=true;swapDir=next?'':'dir-l';render();return;
+  }
+  const tabs=mainTabs(),i=tabs.indexOf(v),j=i+(next?1:-1);
+  if(i>=0&&j>=0&&j<tabs.length)location.hash=tabs[j];
+ },{passive:true});
+}
 
 /* ---------- events ---------- */
 document.addEventListener('input',e=>{
@@ -686,6 +716,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act,a=active(),i=+b.dataset.i,j=+b.dataset.j;
+ if(act==='back'){location.hash=lastMain||mainTabs()[0];return}
  if(act==='signup'){authSubmit('up');return}
  if(act==='start')begin({name:'Workout',plan:null,day:null,ex:[]});
  else if(act==='pushon')enablePush();
